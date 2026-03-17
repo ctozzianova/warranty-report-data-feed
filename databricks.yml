@@ -5,6 +5,45 @@
 bundle:
   name: Warranty Report Data Feed
 
+resources:
+  jobs:
+    warranty_report_job:
+      name: "Prod. Wesroc Warranty Report"
+      schedule:
+        quartz_cron_expression: "26 0 6 * * ?"
+        timezone_id: "UTC"
+        pause_status: UNPAUSED
+      queue:
+        enabled: true
+      tags:
+        prod: ""
+        wesroc_warranty: ""
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      tasks:
+        - task_key: Prod_Data_Feeds_-_Wesroc_Warranty_Report
+          notebook_task:
+            notebook_path: ./src/warranty_report_data_feed.sql
+            source: WORKSPACE
+            warehouse_id: 9f4eaa10188059af
+          email_notifications:
+            on_failure:
+              - nuno.monteiro@anova.com
+              - cesar.tozzi@anova.com
+        - task_key: pbi_task
+          depends_on:
+            - task_key: Prod_Data_Feeds_-_Wesroc_Warranty_Report
+          power_bi_task:
+            connection_resource_name: pbi_service
+            power_bi_model:
+              authentication_method: OAUTH
+              model_name: "Warranty Report Data Feed"
+              overwrite_existing: false
+              storage_mode: DIRECT_QUERY
+              workspace_name: "Anova Datasets"
+            refresh_after_update: true
+            warehouse_id: 9f4eaa10188059af
+
 targets:
   dev:
     mode: development
@@ -12,8 +51,6 @@ targets:
     workspace:
       host: https://adb-4416594961814034.14.azuredatabricks.net
 
-  ## Optionally, there could be 'staging' or 'prod' targets here.
-  #
-  # prod:
-  #   workspace:
-  #     host: https://adb-4416594961814034.14.azuredatabricks.net
+  prod:
+    workspace:
+      host: https://adb-4416594961814034.14.azuredatabricks.net
