@@ -1,6 +1,11 @@
 # This is a Databricks asset bundle definition for Warranty Report Data Feed.
 # The Databricks extension requires databricks.yml configuration file.
 # See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+#
+# IMPORTANT: This bundle is configured to manage existing jobs by ID.
+# Do NOT use "databricks bundle deploy" — it creates duplicate jobs.
+# Instead, upload notebooks manually and update jobs via API.
+# Notebook workspace path: /Workspace/Users/cesar.tozzi@anova.com/Warranty Report/
 
 bundle:
   name: Warranty Report Data Feed
@@ -23,7 +28,7 @@ resources:
       tasks:
         - task_key: Prod_Data_Feeds_-_Wesroc_Warranty_Report
           notebook_task:
-            notebook_path: ./src/warranty_report_data_feed.sql
+            notebook_path: /Workspace/Users/cesar.tozzi@anova.com/Warranty Report/warranty_report_data_feed
             source: WORKSPACE
             warehouse_id: 9f4eaa10188059af
           email_notifications:
@@ -50,6 +55,25 @@ targets:
     default: true
     workspace:
       host: https://adb-4416594961814034.14.azuredatabricks.net
+
+  stag:
+    workspace:
+      host: https://adb-4416594961814034.14.azuredatabricks.net
+    resources:
+      jobs:
+        warranty_report_job:
+          name: "Stag. Wesroc Warranty Report"
+          schedule:
+            pause_status: PAUSED
+          tags:
+            stag: ""
+            wesroc_warranty: ""
+          tasks:
+            - task_key: Stag_Data_Feeds_-_Wesroc_Warranty_Report
+              notebook_task:
+                notebook_path: /Workspace/Users/cesar.tozzi@anova.com/Warranty Report/stag_warranty_report_data_feed
+                source: WORKSPACE
+                warehouse_id: 9f4eaa10188059af
 
   prod:
     workspace:

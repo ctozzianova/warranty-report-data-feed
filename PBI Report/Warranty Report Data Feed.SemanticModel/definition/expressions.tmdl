@@ -1,0 +1,7 @@
+expression Environment = "STG" meta [IsParameterQuery=true, List={"DEV", "STG", "PRD"}, DefaultValue="PRD", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 24e8d5fd-ae73-4257-8672-d660268fe1fc
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
