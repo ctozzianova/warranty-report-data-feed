@@ -1,0 +1,242 @@
+table 'Warranty Report Data Feed'
+	lineageTag: 65558686-45c8-4538-be80-1cc1c5cbefae
+
+	column Platform
+		dataType: string
+		lineageTag: 5d52c91e-cdf7-4262-a5d2-446a8e2683aa
+		summarizeBy: none
+		sourceColumn: Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Name'
+		dataType: string
+		lineageTag: 0aede5b2-4bd9-4e6a-a1c6-6fac40a1ebc0
+		summarizeBy: none
+		sourceColumn: Company Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company ID'
+		dataType: string
+		lineageTag: 59ecaaee-c043-408c-b068-78e4b0966c6a
+		summarizeBy: none
+		sourceColumn: Company ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: b9dd0b8e-1e20-43b5-9d1f-eefe7309ceb5
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Number'
+		dataType: string
+		lineageTag: 5346b162-dc70-455d-a480-adb6909484b5
+		summarizeBy: none
+		sourceColumn: Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Set Number'
+		dataType: string
+		lineageTag: 1d6f001d-93d8-4971-befe-979020562f91
+		summarizeBy: none
+		sourceColumn: Set Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1dc6969c-93fa-4dbd-acad-8ea46ffb9b8f
+		summarizeBy: none
+		sourceColumn: Shipping Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'RMA Counter'
+		dataType: int64
+		formatString: 0
+		lineageTag: ab41a8e5-68b9-4927-84c4-a03c75c32901
+		summarizeBy: none
+		sourceColumn: RMA Counter
+
+		annotation SummarizationSetBy = User
+
+	column 'RMA Status'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a142171-fbd9-4d69-bb39-c3fa23480c6b
+		summarizeBy: none
+		sourceColumn: RMA Status
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: string
+		lineageTag: 35c7a455-2398-4b69-b65b-5e54392adbb7
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: string
+		lineageTag: f167b887-7e4b-4eab-8449-a04772127002
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice PO'
+		dataType: string
+		lineageTag: 7538120b-58a0-4300-b9cf-285bbb81e077
+		summarizeBy: none
+		sourceColumn: Invoice PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Flag GL Status'
+		dataType: string
+		lineageTag: 5ceb77ba-24cf-4e6e-9263-83307ce747ca
+		summarizeBy: none
+		sourceColumn: Flag GL Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Group'
+		dataType: string
+		lineageTag: 07a4587d-4b44-425c-a937-5e0031567459
+		summarizeBy: none
+		sourceColumn: Demand Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty Period Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: bf60c8bd-c7c6-41ed-b0fb-490b62d44e28
+		summarizeBy: none
+		sourceColumn: Warranty Period Months
+
+		annotation SummarizationSetBy = User
+
+	column 'Warranty End Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c9ca4370-50df-4a88-9e75-38337e3be1cc
+		summarizeBy: none
+		sourceColumn: Warranty End Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Warranty Remaining Months'
+		dataType: int64
+		lineageTag: 907bf547-6962-4274-88ce-ed9b81399a90
+		summarizeBy: none
+		sourceColumn: Warranty Remaining Months
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Warranty Remaining Months Cohort'
+		dataType: string
+		lineageTag: 0d3c5122-df57-4c99-b1cf-08eacdf6338d
+		summarizeBy: none
+		sourceColumn: Warranty Remaining Months Cohort
+		sortByColumn: 'Warranty Remaining Months Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty Remaining Months Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bbe7715-1c05-462e-b18b-c2fc582eee12
+		summarizeBy: none
+		sourceColumn: Warranty Remaining Months Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Billing Month'
+		dataType: string
+		lineageTag: e514f8ac-3bea-431d-ab22-89d0a3e17519
+		summarizeBy: none
+		sourceColumn: Billing Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: d94bbcb2-db94-4213-979c-71ed4a18e06b
+		summarizeBy: none
+		sourceColumn: Billing Year
+
+		annotation SummarizationSetBy = User
+
+	column 'In Warranty Flag'
+		dataType: string
+		lineageTag: eac21b3f-4c0f-498e-8164-5013554bcab1
+		summarizeBy: none
+		sourceColumn: In Warranty Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: da0d65e4-1bff-453e-8533-e8ddbda3c870
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Warranty Initial Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6bb9f3c9-1302-4398-a1c2-841880d582e9
+		summarizeBy: none
+		sourceColumn: Warranty Initial Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Warranty Report Data Feed' = m
+		mode: import
+		source = ```
+				let
+				    DB_PRD = "finance.prod.warranty_report_data_feed",
+				    DB_STG = "finance.stag.warranty_report_data_feed",
+				    DB_DEV = "finance.dev.warranty_report_data_feed",
+				    
+				    TableName = if #"Environment" = "PRD" then DB_PRD else if #"Environment" = "STG" then DB_STG else DB_DEV,
+				    SqlQuery = "select * from " & TableName,
+				    
+				    
+				    
+				    Source = Value.NativeQuery(Databricks.Catalogs("adb-4416594961814034.14.azuredatabricks.net", "/sql/1.0/warehouses/9f4eaa10188059af", [Catalog="finance", Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name="finance",Kind="Database"]}[Data], SqlQuery, null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

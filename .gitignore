@@ -1,2 +1,9 @@
 
 .databricks
+
+# Binary / large files
+*.pbix
+*.xlsx
+
+# Temp query/validation JSON files
+reference/*.json

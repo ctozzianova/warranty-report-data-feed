@@ -59,6 +59,18 @@ VALUES
 ('WESROC', '123', 'UTM-OTHER', 120),
 ('WESROC', '123', 'UTM-HDP', 120),
 ('WESROC', '123', 'STM', 36),
+('WESROC', '3', 'CTM', 60),
+('WESROC', '3', 'FTM', 60),
+('WESROC', '3', 'FTM-GPS', 60),
+('WESROC', '3', 'RTM-BC', 36),
+('WESROC', '3', 'RTM', 36),
+('WESROC', '3', 'UTM', 60),
+('WESROC', '3', 'UTM-GPS', 60),
+('WESROC', '3', 'UTM-GPS-RLS', 60),
+('WESROC', '3', 'UTM-GPS-HDP', 60),
+('WESROC', '3', 'UTM-OTHER', 60),
+('WESROC', '3', 'UTM-HDP', 60),
+('WESROC', '3', 'STM', 36),
 ('WESROC', NULL, 'CTM', 60),
 ('WESROC', NULL, 'FTM', 60),
 ('WESROC', NULL, 'FTM-GPS', 60),
@@ -119,6 +131,18 @@ VALUES
 ('XFLUID', '123', 'UTM-OTHER', 120),
 ('XFLUID', '123', 'UTM-HDP', 120),
 ('XFLUID', '123', 'STM', 36),
+('XFLUID', '3', 'CTM', 60),
+('XFLUID', '3', 'FTM', 60),
+('XFLUID', '3', 'FTM-GPS', 60),
+('XFLUID', '3', 'RTM-BC', 36),
+('XFLUID', '3', 'RTM', 36),
+('XFLUID', '3', 'UTM', 60),
+('XFLUID', '3', 'UTM-GPS', 60),
+('XFLUID', '3', 'UTM-GPS-RLS', 60),
+('XFLUID', '3', 'UTM-GPS-HDP', 60),
+('XFLUID', '3', 'UTM-OTHER', 60),
+('XFLUID', '3', 'UTM-HDP', 60),
+('XFLUID', '3', 'STM', 36),
 ('XFLUID', NULL, 'CTM', 60),
 ('XFLUID', NULL, 'FTM', 60),
 ('XFLUID', NULL, 'FTM-GPS', 60),
@@ -155,9 +179,8 @@ select distinct
   d.Demand_Group as `Demand Group`,
    case
     when ws.warranty_period is not null then ws.warranty_period
-    when d.platform = 'Wesroc' and d.demand_group IN ('RTM', 'RTM-BC', 'STM') THEN 36
-    when d.platform = 'Wesroc' then 60
-    else w.warranty_period end as `Warranty Period Months`,
+    when d.demand_group IN ('RTM', 'RTM-BC', 'STM') THEN 36
+    else coalesce(w.warranty_period, 60) end as `Warranty Period Months`,
     CASE
       WHEN d.Shipping_Date IS NOT NULL THEN d.Shipping_Date
       WHEN d.Invoice_Date IS NOT NULL AND d.Invoice_Date != 'N/A' THEN try_cast(d.Invoice_Date AS DATE)
@@ -206,6 +229,7 @@ from
     left join finance.prod.product_warranty_terms w --standard warranty
       on lower(d.platform) = lower(w.platform)
       and d.Demand_Group = w.Demand_Group
+      and w.Company_ID IS NULL
 where
   d.Platform in ('Wesroc', 'xFluid')
  and d.Bill_Date_Month IN (
